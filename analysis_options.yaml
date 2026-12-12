@@ -2,3 +2,6 @@ analyzer:
   # Flutter checks this adapter as part of an app build.
   exclude:
     - lib/forvalte_flutter_channel.dart
+    - build/**
+    - android/**
+    - ios/**

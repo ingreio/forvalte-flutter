@@ -4,7 +4,7 @@
 Configure your offerings in Forvalte and register their products with App Store
 Connect or Play Console. Set the iOS app's deployment target to at least 15.0.
 
-## Install
+## Install from GitHub
 
 Under `dependencies:` in `pubspec.yaml`:
 
@@ -14,8 +14,6 @@ forvalte_flutter:
     url: https://github.com/ingreio/forvalte-flutter
     ref: v0.1.0
 ```
-
-Registry publish pending: pub.dev `forvalte_flutter`.
 
 ```dart
 import 'package:forvalte_flutter/forvalte.dart';
@@ -52,11 +50,11 @@ claims or throws `FormatException`.
 
 ## Offline conformance
 
-From the package root, run the core checks with the Dart SDK alone.
+From `sdk/flutter`, run the core checks with the Dart SDK alone.
 
 ```sh
-dart analyze lib test
-dart test/run_tests.dart
+mise exec dart@latest -- dart analyze lib test
+mise exec dart@latest -- dart test/run_tests.dart
 ```
 
 The runner uses repository vectors and a loopback HTTP server. Its direct file
