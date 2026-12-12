@@ -1,0 +1,18 @@
+name: forvalte_flutter
+description: Forvalte billing, native store purchases, and offline license verification.
+version: 0.1.0
+homepage: https://forvalte.com
+repository: https://github.com/ingreio/forvalte-flutter
+environment:
+  sdk: ^3.8.0
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.ingreio.forvalte.flutter
+        pluginClass: ForvalteFlutterPlugin
+      ios:
+        pluginClass: ForvalteFlutterPlugin
