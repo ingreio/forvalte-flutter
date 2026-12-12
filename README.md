@@ -27,7 +27,8 @@ final entitlement = await flow.entitlement();
 ```
 
 Use the JWT subject as the customer ID. Keep `fvt_sec_` keys on your server.
-Call `client.close()` when disposing of the client. Use `buy` for native
+Call `client.close()` when disposing of the client. Call `flow.identify(name: ..., email: ...)` (or `client.identify(customerId, ...)`) at signup or login to record
+customer details; omitted fields are kept and empty strings clear them. Use `buy` for native
 purchases, `restore` for the user's Restore Purchases action,
 `drain` at sign-in or on resume to recover pending transactions silently,
 and `manageSubscriptions` to open the device's store. For web checkout,

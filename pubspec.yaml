@@ -1,6 +1,6 @@
 name: forvalte_flutter
 description: Forvalte billing, native store purchases, and offline license verification.
-version: 1.0.0
+version: 1.1.0
 homepage: https://forvalte.com
 repository: https://github.com/ingreio/forvalte-flutter
 environment:

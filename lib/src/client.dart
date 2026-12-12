@@ -21,13 +21,17 @@ class ForvalteClient {
   ForvalteClient({required this.baseUrl, required this.apiKey, this.userToken});
   void close() => _http.close();
 
+  /// Creates or updates the customer's optional name and email. Omitted fields are preserved; empty strings clear.
+  Future<ForvalteJson> identify(String customerId, {String? name, String? email}) =>
+      request('', customerId: customerId, method: 'PUT', body: {'name': ?name, 'email': ?email});
+
   /// Calls a v1 route. A body selects POST. Evidence submissions use a stable replay key.
-  Future<ForvalteJson> request(String action, {String? customerId, ForvalteJson? body, bool replay = false}) async {
+  Future<ForvalteJson> request(String action, {String? customerId, ForvalteJson? body, bool replay = false, String? method}) async {
     final customer = customerId == null ? '' : '/customers/${Uri.encodeComponent(customerId)}';
-    final path = '/v1$customer/$action';
+    final path = '/v1$customer${action.isEmpty ? '' : '/$action'}';
     final uri = Uri.parse(baseUrl.replaceFirst(RegExp(r'/+$'), '') + path);
     try {
-      final request = await _http.openUrl(body == null ? 'GET' : 'POST', uri);
+      final request = await _http.openUrl(method ?? (body == null ? 'GET' : 'POST'), uri);
       request.followRedirects = false;
       request.headers.set('Accept', 'application/json');
       request.headers.set('Authorization', 'Bearer $apiKey');
@@ -36,7 +40,7 @@ class ForvalteClient {
         final payload = jsonEncode(body);
         final random = Random.secure();
         final key = replay ? sha512(utf8.encode('$path\n$payload')) : List.generate(16, (_) => random.nextInt(256));
-        request.headers.set('Idempotency-Key', base64UrlEncode(key));
+        if (method != 'PUT') request.headers.set('Idempotency-Key', base64UrlEncode(key));
         request.headers.contentType = ContentType.json;
         request.write(payload);
       }

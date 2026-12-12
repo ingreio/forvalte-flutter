@@ -18,6 +18,7 @@ class ForvalteFlow {
   final String customerId;
   const ForvalteFlow(this.client, this.store, this.customerId);
 
+  Future<ForvalteJson> identify({String? name, String? email}) => client.identify(customerId, name: name, email: email);
   Future<ForvalteJson> offerings() => client.request('offerings');
   Future<ForvalteJson> entitlement() => client.request('entitlement', customerId: customerId);
   Future<void> manageSubscriptions() => store.manageSubscriptions();
