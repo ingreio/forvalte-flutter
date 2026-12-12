@@ -4,15 +4,10 @@
 Configure your offerings in Forvalte and register their products with App Store
 Connect or Play Console. Set the iOS app's deployment target to at least 15.0.
 
-## Install from GitHub
+## Install
 
-Under `dependencies:` in `pubspec.yaml`:
-
-```yaml
-forvalte_flutter:
-  git:
-    url: https://github.com/ingreio/forvalte-flutter
-    ref: v0.1.0
+```sh
+flutter pub add forvalte_flutter
 ```
 
 ```dart
