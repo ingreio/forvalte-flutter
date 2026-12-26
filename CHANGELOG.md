@@ -1,3 +1,7 @@
+## 1.2.0
+
+- Coordinated SDK release adding Polar, Paddle, and Square provider parity across the Forvalte SDK suite.
+
 ## 1.1.0
 
 - Added `identify` to set or update a customer's name and email at signup, login or backfill. Omitted fields are preserved and empty strings clear them.
